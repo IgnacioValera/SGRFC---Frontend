@@ -1,0 +1,299 @@
+/* Eliminamos los min-width/min-height fijos y el width fijo del .container */
+/* Esto permite que el diseño se adapte completamente */
+.container {
+    text-align: center;
+    animation: slideUp 1s ease-in-out forwards;
+    /* Eliminar width: 425px; de aquí */
+    /* Eliminar minHeight: '500px', minWidth: '500px' del HTML del .row */
+}
+
+/* Ajusta los paddings de login-container para que sean responsivos */
+.login-container {
+    background-color: white;
+    /* Elimina los padding fijos de las media queries y usa las clases de Bootstrap en el HTML */
+    /* Por ejemplo, en el HTML: className='login-container ... p-4 p-md-5' */
+}
+
+/* El resto de tu CSS está bien, no necesita cambios aquí si ya funciona como quieres */
+body {
+    margin: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    /* <--- ¡CAMBIO! OCULTA CUALQUIER SCROLL EN EL BODY */
+    /* overflow-y: auto; <--- ELIMINA ESTO */
+    overflow-x: hidden;
+    /* Deja el overflow-x si lo necesitas para evitar scroll horizontal inesperado */
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    justify-content: center;
+}
+
+#root,
+.app-container {
+    width: 100vw;
+    height: 100vh;
+    /* Esto permite scroll vertical si el contenido excede la altura de la ventana */
+}
+
+.background-container {
+    background-image: url('../src/assets/fondo-CAPUFE.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    width: 100vw;
+    min-height: 100vh;
+    z-index: -1;
+}
+
+/* Para asegurar que tus estilos sobrescriban a los de Bootstrap, puedes usar mayor especificidad */
+.btn.login-button {
+    background-color: #611232 !important;
+    border-color: #611232 !important;
+    color: white !important;
+}
+
+.btn.login-button:hover {
+    background-color: #4a0d26 !important;
+    border-color: #4a0d26 !important;
+}
+
+.btn.login-button:disabled {
+    background-color: #cccccc !important;
+    border-color: #cccccc !important;
+    color: #666666 !important;
+}
+
+.login-link {
+    color: #a57f2c;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .hide-on-small {
+        display: none;
+    }
+}
+
+.navbar-toggler-icon {
+    /* Cambia el color del trazo (stroke) a negro (0, 0, 0, 1) */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 0, 0, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+.container-fluid {
+    overflow-x: hidden;
+
+}
+
+.transparent-bg {
+    background-color: transparent !important;
+    /* ¡Usa !important con cautela si es necesario! */
+}
+
+.fixed-header-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.fixed-header-table thead th {
+    position: sticky;
+    top: 0;
+    background-color: rgb(67, 67, 67);
+    z-index: 1;
+}
+
+.fixed-header-wrapper {
+    max-height: 78vh;
+    overflow-y: auto;
+}
+
+.dt-layout-row:first-of-type {
+    padding: 1rem 0.5rem;
+}
+
+/* Scroll vertical */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+@media (max-width: 575.98px) {
+    .hide-on-small {
+        display: none !important;
+    }
+}
+
+.table-responsive {
+    /* overflow-y: auto; */
+    /* valor base */
+}
+
+/* @media (min-height: 800px) {
+    .table-responsive {
+        max-height: 80vh;
+    }
+}
+
+@media (max-height: 600px) {
+    .table-responsive {
+        max-height: 0vh;
+    }
+} */
+
+.container-top {
+    background-color: #a57f2c;
+
+}
+
+.month-container {
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    background-color: #a57f2c;
+}
+
+@media(max-width: 575.98px) {
+    .container-top {
+        flex-direction: row !important;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.buttons-container {
+    top: 0;
+    /* Se pega en la parte superior del contenedor */
+    background-color: #fff;
+    /* Fondo para que los botones se vean sobre la tabla */
+    padding: 10px;
+    z-index: 10;
+    /* Asegura que esté por encima de la tabla */
+    position: sticky;
+    /* Hacemos que se "pegue" */
+}
+
+.background-container-profile {
+    background-image: url('../src/assets/fondo-CAPUFE.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    z-index: 0;
+}
+
+.profile-container {
+    background-color: #ffffff;
+    animation: slideUp 1s ease-in-out forwards;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 600px;
+}
+
+.profile-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #611232;
+    border-bottom: 2px solid #e1e1e1;
+    padding-bottom: 10px;
+}
+
+.profile-data {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.profile-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.value {
+    font-size: 18px;
+    color: #2c3e50;
+}
+
+/* Estilos para el control de clic */
+table.dataTable tbody td.control {
+    cursor: pointer;
+    position: relative;
+    color: #007bff;
+    font-weight: bold;
+}
+
+table.dataTable tbody td.control:before {
+    content: "+";
+    display: inline-block;
+    margin-right: 5px;
+}
+
+table.dataTable tbody tr.parent td.control:before {
+    content: "-";
+}
+
+.loading-details {
+    padding: 1rem;
+    text-align: center;
+}
+
+.employee-details-container {
+    padding: 1rem;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    margin: 0.5rem 0;
+}
+
+.row-presencial {
+    color: #1976d2 !important;
+}
+.row-distancia {
+    color: #222 !important;
+}
+.row-alerta {
+    color: #d32f2f !important;
+    font-weight: bold !important;
+}
